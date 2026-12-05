@@ -1,0 +1,12 @@
+{
+  "name": "etut",
+  "version": "1.0.0",
+  "description": "Cepte zaman etüdü ve hat dengeleme — tarayıcıda çalışan, sunucusuz PWA",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "python3 -m http.server 5173"
+  },
+  "license": "MIT"
+}

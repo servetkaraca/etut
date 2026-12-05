@@ -1,0 +1,16 @@
+{
+  "name": "Etüt — Cepte Zaman Etüdü",
+  "short_name": "Etüt",
+  "description": "Telefonda zaman etüdü, standart süre ve hat dengeleme.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#0f2238",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

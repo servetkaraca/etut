@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2238">
+  <meta name="description" content="Etüt: telefonda zaman etüdü, standart süre ve hat dengeleme. Kurulum yok, üyelik yok, veriler cihazınızda kalır.">
+  <title>Etüt — Cepte Zaman Etüdü ve Hat Dengeleme</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Etüt">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand" aria-label="Etüt ana sayfa">
+      <img src="icon.svg" alt="" width="28" height="28">
+      <span>Etüt</span>
+    </a>
+    <nav class="topnav">
+      <a href="#/" data-nav="home">Etütler</a>
+      <a href="#/hat" data-nav="line">Hat dengeleme</a>
+      <a href="#/hakkinda" data-nav="about">Nasıl?</a>
+    </nav>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="wrap">Etüt'ün çalışması için JavaScript gerekir.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
