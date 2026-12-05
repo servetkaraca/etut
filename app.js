@@ -527,16 +527,18 @@ function chart(r) {
   const W = 360;
   const H = 240;
   const pad = { l: 34, r: 8, t: 22, b: 30 };
-  const maxY = Math.max(r.cycle, r.takt || 0) * 1.15 || 1;
+  const rawMax = Math.max(r.cycle, r.takt || 0) * 1.1 || 1;
+  const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000].find((v) => v * 4 >= rawMax) || Math.ceil(rawMax / 4);
+  const ticks = Math.ceil(rawMax / step);
+  const maxY = step * ticks;
   const n = r.stations.length;
   const slot = (W - pad.l - pad.r) / n;
   const bw = Math.min(70, slot * 0.6);
   const y = (v) => pad.t + (H - pad.t - pad.b) * (1 - v / maxY);
   const shades = ['#2fbf85', '#25a571', '#5fd3a3', '#1f9e6b'];
-  const ticks = 4;
   let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="İstasyon yükleri ve takt süresi">`;
   for (let i = 0; i <= ticks; i += 1) {
-    const v = (maxY / ticks) * i;
+    const v = step * i;
     svg += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e8ef"/><text x="${pad.l - 6}" y="${y(v) + 4}" font-size="10" text-anchor="end" fill="#5d6b7c">${C.fmt(v, 0)}</text>`;
   }
   r.stations.forEach((s, i) => {
