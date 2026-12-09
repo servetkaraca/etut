@@ -10,6 +10,14 @@ Kurulum yok, üyelik yok, ücret yok. Veriler yalnızca cihazınızda kalır, uy
 |---|---|---|
 | ![Kronometre](docs/kronometre.png) | ![Sonuç](docs/sonuc.png) | ![Hat dengeleme](docs/hat-dengeleme.png) |
 
+## Telefona / bilgisayara yükleme
+
+Etüt bir uygulama mağazasından değil, doğrudan tarayıcıdan yüklenir (PWA). Yüklendikten sonra ana ekrandan açılır ve internetsiz çalışır.
+
+- **Android (Chrome):** https://servetkaraca.github.io/etut/ adresini açın → ana sayfadaki **Uygulamayı yükle** düğmesine dokunun (ya da ⋮ menüsü → *Uygulamayı yükle / Ana ekrana ekle*).
+- **iPhone / iPad (Safari):** Adresi Safari'de açın → **Paylaş** düğmesi → **Ana Ekrana Ekle**.
+- **Bilgisayar (Chrome / Edge):** Adres çubuğunun sağındaki yükle simgesine tıklayın.
+
 ## Ne yapar?
 
 - **Kronometre (sürekli okuma yöntemi):** Her öğe bittiğinde dev düğmeye dokunun; son öğeden sonra yeni döngü kendiliğinden başlar. Duraklatma, yanlış dokunuşu geri alma, ölçüm sırasında ekranın kararmaması.

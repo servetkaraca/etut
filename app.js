@@ -174,6 +174,36 @@ function rerender() {
   route();
 }
 
+/* ---------- Uygulamayı yükleme (PWA) ---------- */
+var installPrompt = null; // var: route() ilk kez bu satırdan önce çalışıyor
+function isStandalone() { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
+function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  if (document.getElementById('install-card')) rerender();
+});
+window.addEventListener('appinstalled', () => {
+  installPrompt = null;
+  toast('Etüt yüklendi; ana ekranınızdan açabilirsiniz.');
+  if (document.getElementById('install-card')) rerender();
+});
+
+function installCard() {
+  if (isStandalone()) return '';
+  let body;
+  if (installPrompt) {
+    body = `<p class="small" style="margin-top:0">Etüt'ü telefonunuza ya da bilgisayarınıza uygulama olarak yükleyin: ana ekrandan açılır, internet olmadan çalışır. Mağaza ve üyelik gerekmez.</p>
+      <button class="btn primary" data-action="install">Uygulamayı yükle</button>`;
+  } else if (isIOS()) {
+    body = `<p class="small" style="margin-top:0">iPhone / iPad'e yüklemek için Safari'de alttaki <b>Paylaş</b> düğmesine (kare ve yukarı ok), ardından <b>Ana Ekrana Ekle</b>'ye dokunun. Etüt ana ekranınızda uygulama gibi açılır ve internetsiz çalışır.</p>`;
+  } else {
+    body = `<p class="small" style="margin-top:0">Android'de Chrome menüsünden (⋮) <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'yi seçin. Bilgisayarda Chrome veya Edge adres çubuğundaki yükle simgesine tıklayın. Mağaza ve üyelik gerekmez; internetsiz çalışır.</p>`;
+  }
+  return `<div class="card install" id="install-card"><h3 style="margin-top:0">📲 Uygulamayı yükle</h3>${body}</div>`;
+}
+
 /* ---------- Ana sayfa ---------- */
 function renderHome() {
   const list = db.studies.slice().sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
@@ -186,6 +216,7 @@ function renderHome() {
         <button class="btn" data-action="demo">Örnek etüdü dene</button>
       </div>
     </section>
+    ${installCard()}
     <h2>Etütlerim</h2>
     ${list.length ? list.map(studyCard).join('') : `
       <div class="card empty">Henüz etüt yok. <b>Yeni etüt</b> ile başlayın ya da <b>örnek etüdü</b> açıp sonuç ekranını inceleyin.</div>`}
@@ -590,6 +621,13 @@ function renderAbout() {
 
 /* ---------- Olaylar ---------- */
 const actions = {
+  async install() {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    await installPrompt.userChoice.catch(() => null);
+    installPrompt = null;
+    rerender();
+  },
   'new-study'() {
     const study = newStudy();
     db.studies.push(study);

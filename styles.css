@@ -48,6 +48,7 @@ h2 { font-size: 18px; margin: 22px 0 10px; }
 .hero { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; border: 0; padding: 20px; }
 .hero p { color: #c9d6e6; margin: 6px 0 14px; }
 .hero h1 { color: #fff; }
+.install { border-color: var(--navy-2); }
 
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .spread { justify-content: space-between; }

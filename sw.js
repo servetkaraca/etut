@@ -1,5 +1,5 @@
 // Çevrimdışı çalışma: uygulama dosyaları önbelleğe alınır, ağ varsa arka planda güncellenir.
-const CACHE = 'etut-v1';
+const CACHE = 'etut-v2';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './calc.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
